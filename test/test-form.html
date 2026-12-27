@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Test form</title>
+</head>
+<body>
+  <h1>Test form for the extension</h1>
+  <form id="signup" aria-label="Sign up">
+    <p><label for="first">First name *</label> <input id="first" name="first_name" value="Ada"></p>
+    <p><label>Last name: <input name="last_name" value="Lovelace"></label></p>
+    <p>Email <input type="email" name="email" value="ada@example.com"></p>
+    <p><input name="phone" placeholder="Phone number"></p>
+    <p><label for="pw">Password</label> <input id="pw" type="password" value="secret123"></p>
+    <fieldset>
+      <legend>Plan</legend>
+      <label><input type="radio" name="plan" value="free"> Free</label>
+      <label><input type="radio" name="plan" value="pro" checked> Pro</label>
+    </fieldset>
+    <p><label><input type="checkbox" name="newsletter" checked> Subscribe to newsletter</label></p>
+    <p><label for="country">Country</label>
+      <select id="country"><option>Portugal</option><option selected>United Kingdom</option></select></p>
+    <p><label for="notes">Notes</label><br>
+      <textarea id="notes">Line one
+Line two with *stars* and | pipes</textarea></p>
+    <input type="hidden" name="csrf" value="abc123">
+    <button type="submit">Send</button>
+  </form>
+  <form name="search_form">
+    <input type="search" aria-label="Search query" value="analytical engine">
+  </form>
+</body>
+</html>

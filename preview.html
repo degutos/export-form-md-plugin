@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Form export (temp .md)</title>
+  <style>
+    :root {
+      --bg: #ffffff; --fg: #1f2328; --muted: #656d76; --border: #d0d7de;
+      --panel: #f6f8fa; --accent: #1f6feb; --accent-fg: #ffffff;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0d1117; --fg: #e6edf3; --muted: #9198a1; --border: #3d444d;
+        --panel: #161b22; --accent: #4493f8; --accent-fg: #0d1117;
+      }
+    }
+    * { box-sizing: border-box; }
+    html, body { height: 100%; }
+    body {
+      margin: 0; display: flex; flex-direction: column;
+      font: 14px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif;
+      background: var(--bg); color: var(--fg);
+    }
+    header {
+      display: flex; flex-wrap: wrap; gap: 8px; align-items: center;
+      padding: 10px 16px; border-bottom: 1px solid var(--border); background: var(--panel);
+    }
+    header h1 { font-size: 15px; margin: 0 auto 0 0; }
+    header .note { font-size: 12px; color: var(--muted); width: 100%; margin: 0; }
+    input[type="text"] {
+      min-width: 0; width: 320px; max-width: 100%;
+      padding: 6px 8px; border: 1px solid var(--border); border-radius: 6px;
+      background: var(--bg); color: var(--fg); font: 13px ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+    button {
+      padding: 6px 12px; border-radius: 6px; border: 1px solid var(--border);
+      background: var(--bg); color: var(--fg); font: inherit; cursor: pointer;
+    }
+    button.primary { background: var(--accent); border-color: var(--accent); color: var(--accent-fg); font-weight: 600; }
+    textarea {
+      flex: 1; width: 100%; margin: 0; padding: 16px; border: 0; resize: none; outline: none;
+      background: var(--bg); color: var(--fg);
+      font: 13px/1.6 ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+    #toast { font-size: 12px; color: var(--muted); }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Temporary Markdown export</h1>
+    <input type="text" id="filename" aria-label="File name" spellcheck="false">
+    <button id="copy">Copy</button>
+    <button id="download" class="primary">Download .md</button>
+    <span id="toast" role="status"></span>
+    <p class="note">This is a temporary file: you can edit it here, then copy or download it. It's cleared when you close Chrome.</p>
+  </header>
+  <textarea id="md" spellcheck="false" aria-label="Markdown content"></textarea>
+  <script src="preview.js"></script>
+</body>
+</html>

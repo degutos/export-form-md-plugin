@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Export Form to Markdown</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header>
+    <h1>Export form to Markdown</h1>
+    <p id="pageInfo" class="muted"></p>
+  </header>
+
+  <section class="toolbar">
+    <label class="select-all">
+      <input type="checkbox" id="selectAll">
+      <span>Select all</span>
+    </label>
+    <span id="count" class="muted"></span>
+  </section>
+
+  <input type="search" id="filter" placeholder="Filter fields…" autocomplete="off">
+
+  <section class="options">
+    <label><input type="checkbox" id="includeEmpty" checked> Show empty fields</label>
+    <label><input type="checkbox" id="includeHidden"> Show hidden inputs</label>
+    <label><input type="checkbox" id="revealPasswords"> Reveal passwords</label>
+  </section>
+
+  <ul id="fieldList" class="field-list"></ul>
+  <p id="status" class="status"></p>
+
+  <footer>
+    <button id="rescan" class="secondary" title="Re-read the form (picks up values you just typed)">Rescan</button>
+    <button id="download" class="secondary">Download .md</button>
+    <button id="export" class="primary">Open MD</button>
+  </footer>
+
+  <script src="popup.js"></script>
+</body>
+</html>

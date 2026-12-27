@@ -1,0 +1,9 @@
+# Chrome extension signing key and packaged builds — never publish
+*.pem
+*.crx
+
+# macOS
+.DS_Store
+
+# Markdown exports (may contain personal form data)
+exports/
